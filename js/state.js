@@ -101,7 +101,9 @@ export const autosave = debounce(() => { dbPut('kv', 'autosave', JSON.stringify(
 
 // text with personalization tokens {שם} {גיל}
 export function resolveText(text, vars = state.doc.vars || {}) {
-  return String(text ?? '')
+  const t = String(text ?? '')
     .replace(/\{שם\}/g, vars.name || '')
     .replace(/\{גיל\}/g, vars.age || '');
+  // an empty name must not leave dangling separators ("• חג שמח")
+  return t.replace(/^[\s•·|\-–—,]+|[\s•·|\-–—,]+$/g, '').replace(/\s{2,}/g, ' ');
 }

@@ -275,3 +275,4 @@ kbd { background: #f1f2f8; border: 1px solid var(--line); border-bottom-width: 2
   .batch-list input, .batch-list .slider, .batch-list input[type=range] { min-width: 0; width: 100%; box-sizing: border-box; }
   .batch-list .btn-row, .batch-list .btn-row > * { flex-wrap: wrap; min-width: 0; }
 }
+.field.need { border-color: #f59e0b !important; background: #fffbeb; }

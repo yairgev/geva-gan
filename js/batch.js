@@ -16,7 +16,15 @@ import { PRINT_TYPES, renderSheet, sheetCapacity, designWithBleed, computeLayout
 const JSZIP = 'https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm';
 const PAPERS = [['A4', 'A4'], ['A3', 'A3'], ['Letter', 'Letter']];
 
-const cleanName = f => f.replace(/\.[^.]+$/, '').replace(/[_\-]+/g, ' ').replace(/\b(IMG|DSC|PXL|WA)\s*\d+.*$/i, '').replace(/\d{6,}/g, '').trim();
+// Name from the file name – only if it looks like a real name (phones give IMG_1234, uuids, dates...)
+const JUNK = /^(img|image|photo|pic|picture|dsc|pxl|wa|whatsapp|screenshot|scan|download|file|תמונה|צילום|מסך|ilovepdf|edited|copy|עותק)$/i;
+const cleanName = f => {
+  const all = f.replace(/\.[^.]+$/, '').replace(/[_\-.()\[\]]+/g, ' ').split(/\s+/).filter(Boolean);
+  if (all.some(w => JUNK.test(w))) return ''; // camera / WhatsApp / screenshot names
+  const words = all.filter(w => !/\d/.test(w) && w.length <= 15);
+  const n = words.join(' ').trim();
+  return /[\p{L}]{2}/u.test(n) && words.length <= 3 ? n : '';
+};
 
 export function openBatch({ files: initial, onClose } = {}) {
   const tpl = JSON.parse(JSON.stringify(state.doc));
@@ -125,7 +133,8 @@ export function openBatch({ files: initial, onClose } = {}) {
   function card(row) {
     row.img = h('img', { alt: '', style: { width: '100%', aspectRatio: `${tpl.w} / ${tpl.h}`, objectFit: 'contain', background: 'repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px', borderRadius: '8px' } });
     row.statusEl = h('span', { class: 'badge' }, row.status);
-    const nameIn = h('input', { type: 'text', value: row.name, placeholder: 'שם', class: 'field' });
+    const nameIn = h('input', { type: 'text', value: row.name, placeholder: '✏️ כתבי את שם הילד', class: 'field' + (row.name ? '' : ' need') });
+    nameIn.addEventListener('input', () => nameIn.classList.toggle('need', !nameIn.value.trim()));
     nameIn.addEventListener('change', () => { row.name = nameIn.value.trim(); refresh(row); });
     row.nameIn = nameIn;
     const nudge = (dx, dy) => () => { row.dx += dx; row.dy += dy; refresh(row); };

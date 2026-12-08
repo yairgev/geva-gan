@@ -148,21 +148,34 @@ export async function makeHead(asset, { removeBg, onStatus } = {}) {
     }
     crop = cut;
   }
-  // keep only a short neck below the chin, faded out (the body has its own neck)
+  // Shape the cut: a soft oval around face + hair and a short neck below it. Anything else the
+  // AI kept (shoulders, scarf, hood, other people, background bits) is cut away with a feathered edge.
   const ctx = crop.getContext('2d');
   const cy = chin - top;
+  const fx0 = f.x + f.w / 2 - left; // face centre inside the crop
   const m = createCanvas(W, H), mx = m.getContext('2d');
-  mx.fillStyle = '#000'; mx.fillRect(0, 0, W, cy - s * 0.02);
-  const g = mx.createLinearGradient(0, cy - s * 0.04, 0, cy + s * 0.22);
+  mx.filter = `blur(${Math.max(2, Math.round(s * 0.05))}px)`;
+  mx.fillStyle = '#000';
+  mx.beginPath(); mx.ellipse(fx0, cy - s * 0.92, s * 0.92, s * 1.1, 0, 0, Math.PI * 2); mx.fill();
+  const g = mx.createLinearGradient(0, cy - s * 0.1, 0, cy + s * 0.24);
   g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
-  mx.fillStyle = g; mx.beginPath();
-  mx.ellipse(W / 2, cy - s * 0.02, s * 0.36, s * 0.34, 0, 0, Math.PI); mx.fill();
-  // jaw corners: round off so shoulders never stick out next to the chin
-  mx.globalCompositeOperation = 'destination-out';
-  mx.filter = `blur(${Math.round(s * 0.03)}px)`;
-  mx.fillRect(0, cy - s * 0.06, W / 2 - s * 0.52, s * 0.5); mx.fillRect(W / 2 + s * 0.52, cy - s * 0.06, W, s * 0.5);
+  mx.fillStyle = g; mx.fillRect(fx0 - s * 0.24, cy - s * 0.3, s * 0.48, s * 0.56);
   ctx.globalCompositeOperation = 'destination-in'; ctx.drawImage(m, 0, 0);
   ctx.globalCompositeOperation = 'source-over';
+
+  // Recentre on the visible head (hair can make the head asymmetric to the face box)
+  const d = ctx.getImageData(0, 0, W, H).data;
+  let sx = 0, sw = 0;
+  const y0 = Math.max(0, Math.round(cy - s * 1.6)), y1 = Math.round(cy - s * 0.2);
+  for (let y = y0; y < y1; y += 2) for (let x = 0; x < W; x += 2) { const a = d[(y * W + x) * 4 + 3]; if (a > 60) { sx += x * a; sw += a; } }
+  const target = W / 2;
+  // blend: mostly the face centre (keeps the chin over the body's neck), a bit of the head mass
+  const cx2 = sw ? fx0 * 0.6 + (sx / sw) * 0.4 : fx0;
+  if (Math.abs(cx2 - target) > 1) {
+    const shifted = createCanvas(W, H);
+    shifted.getContext('2d').drawImage(crop, Math.round(target - cx2), 0);
+    crop = shifted;
+  }
 
   const { addAssetFromCanvas } = await import('./db.js');
   const res = { asset: await addAssetFromCanvas(crop), skin };
