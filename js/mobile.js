@@ -53,7 +53,7 @@ async function showHome() {
   }
 
   const home = h('div', { class: 'mhome' },
-    h('div', { class: 'mhome-top' }, h('div', { class: 'logo' }, '👕'), h('div', {}, h('h1', {}, 'סטודיו לגן'), h('div', { class: 'hint' }, 'מתנה מודפסת לכל ילד – מהטלפון'))),
+    h('div', { class: 'mhome-top' }, h('div', { class: 'logo' }, '👕'), h('div', {}, h('h1', {}, 'גבע ציוד לגן'), h('div', { class: 'hint' }, 'מתנה מודפסת לכל ילד – מהטלפון'))),
     h('div', { class: 'steps3' },
       h('div', {}, h('b', {}, '🎨'), '1. בוחרים עיצוב'),
       h('div', {}, h('b', {}, '📷'), '2. תמונות הילדים'),

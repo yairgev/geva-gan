@@ -15,7 +15,7 @@ export function maybeWelcome() { if (!localStorage.getItem(KEY)) openWelcome(); 
 
 export function openWelcome({ onStart } = {}) {
   const m = openModal({
-    title: '👋 ברוכה הבאה לסטודיו!',
+    title: '👋 ברוכה הבאה לגבע ציוד לגן!',
     body: h('div', { style: { padding: '6px 20px 10px', maxWidth: '560px' } },
       h('p', { style: { margin: '0 0 14px', fontSize: '15px' } }, 'ככה מכינים מתנה מודפסת לכל ילדי הגן – בחמש דקות:'),
       ...STEPS.map(([ic, t, d], i) => h('div', { style: { display: 'flex', gap: '12px', alignItems: 'flex-start', marginBottom: '12px' } },

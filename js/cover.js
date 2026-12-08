@@ -111,6 +111,6 @@ export async function renderCover(info) {
   if (perCol > maxRows) { x.fillStyle = '#b45309'; x.fillText(`+ עוד ${info.kids.length - maxRows * cols} ילדים בקובץ`, R, H - 1.9 * PX); }
 
   x.fillStyle = '#9ca3af'; x.font = `400 ${0.32 * PX}px ${FONT}`; x.textAlign = 'center';
-  x.fillText('נוצר בסטודיו חולצות • כל ילד מופיע בעמוד המצוין ליד שמו', W / 2, H - 1.0 * PX);
+  x.fillText('נוצר באפליקציית גבע ציוד לגן • כל ילד מופיע בעמוד המצוין ליד שמו', W / 2, H - 1.0 * PX);
   return c;
 }
