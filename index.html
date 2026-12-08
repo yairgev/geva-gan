@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>סטודיו חולצות — תמונה + תבנית = חולצה מודפסת</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7c3aed">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="סטודיו לגן">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&family=Heebo:wght@400;700;900&family=Secular+One&family=Suez+One&family=Varela+Round&family=Amatic+SC:wght@700&family=Karantina:wght@700&family=Fredoka:wght@500;700&family=Bellefair&family=Frank+Ruhl+Libre:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">👕</span>
+    <div>
+      <div class="brand-name">סטודיו חולצות</div>
+      <div class="brand-sub">תמונה + תבנית ← מוכן להדפסה</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn ghost" id="btnNew" title="עיצוב חדש">🗋 <span class="lbl">חדש</span></button>
+    <button class="btn ghost" id="btnOpen" title="פתיחת קובץ פרויקט">📂 <span class="lbl">פתח</span></button>
+    <button class="btn ghost" id="btnSave" title="שמירת קובץ פרויקט (⌘S)">💾 <span class="lbl">שמור</span></button>
+    <span class="sep"></span>
+    <button class="btn ghost icon" id="btnUndo" title="בטל (⌘Z)">↶</button>
+    <button class="btn ghost icon" id="btnRedo" title="חזור (⇧⌘Z)">↷</button>
+    <span class="sep"></span>
+    <div class="size-chip" id="sizeChip" title="גודל אזור ההדפסה"></div>
+  </div>
+  <div class="top-cta">
+    <button class="btn secondary" id="btnBatch" title="הפקה לכל הגן – תבנית אחת + תמונות של כל הילדים">🏫 <span class="lbl">הפקה לכל הגן</span></button>
+    <button class="btn secondary" id="btnMockup" title="הדמיה על חולצה">👕 <span class="lbl">הדמיה על חולצה</span></button>
+    <button class="btn primary" id="btnExport">🖨️ הכנה להדפסה</button>
+  </div>
+</header>
+
+<main class="workspace">
+  <aside class="panel tools">
+    <nav class="tabs" id="toolTabs">
+      <button data-tab="photos" class="active">📷<span>תמונות</span></button>
+      <button data-tab="templates">🎨<span>תבניות</span></button>
+      <button data-tab="text">🔤<span>טקסט</span></button>
+      <button data-tab="stickers">⭐<span>מדבקות</span></button>
+      <button data-tab="guide">💡<span>מדריך</span></button>
+    </nav>
+    <div class="tab-body" id="toolBody"></div>
+  </aside>
+
+  <section class="stage-wrap">
+    <div class="stage" id="stageBox">
+      <canvas id="stage"></canvas>
+      <div class="drop-hint" id="dropHint"><div>שחררו כאן תמונה 📷</div></div>
+    </div>
+    <div class="stage-bar">
+      <div class="zoom">
+        <button class="btn ghost icon" id="zoomOut">−</button>
+        <span id="zoomVal">100%</span>
+        <button class="btn ghost icon" id="zoomIn">+</button>
+        <button class="btn ghost" id="zoomFit">התאם</button>
+      </div>
+      <label class="chk"><input type="checkbox" id="showSafe" checked> קווי עזר</label>
+      <div class="status" id="statusBar"></div>
+    </div>
+  </section>
+
+  <aside class="panel props">
+    <div class="props-body" id="propsBody"></div>
+    <div class="layers">
+      <div class="layers-head">שכבות <small>(גררו לשינוי סדר)</small></div>
+      <ul id="layersList"></ul>
+    </div>
+  </aside>
+</main>
+
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<input type="file" id="fileInput" accept="image/*" hidden multiple>
+<input type="file" id="projectInput" accept=".json,.shirt,application/json" hidden>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
